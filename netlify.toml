@@ -1,0 +1,16 @@
+# Netlify reads this file automatically, so there are no build settings to type in its UI.
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # The site is a static export: Netlify only has to serve the `out` folder.
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
+
+# Next.js writes the share-card image without a file extension; tell browsers and
+# link previews (LinkedIn, WhatsApp) that it is a PNG.
+[[headers]]
+  for = "/opengraph-image"
+  [headers.values]
+    Content-Type = "image/png"
