@@ -8,8 +8,9 @@ export default function Projects() {
     <section id="projects" className="section">
       <div className="shell">
         <SectionHeader
-          label="projects"
-          title="Things I've built"
+          label="Projects"
+          title="Featured"
+          accent="projects"
           description="Full-stack side projects, built end to end. Open a case study for the details."
         />
 

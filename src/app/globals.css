@@ -3,27 +3,28 @@
 @tailwind utilities;
 
 /* ─────────────────────────────────────────────────────────────
-   Theme: deep navy, soft white text and one solid teal accent.
-   No gradients. Mono labels for the small print, a full-width
-   glass navbar, and a rounded-square monogram tile.
+   Theme: light aqua paper, deep teal ink and one solid teal accent.
+   No gradients. White cards, pill buttons, italic serif accent words,
+   an arch-shaped photo and a rounded-square monogram tile.
    ───────────────────────────────────────────────────────────── */
 :root {
-  --bg: #0b1120;
-  --bg-subtle: #0e1628;
-  --surface: #111b2e;
-  --surface-2: #16223a;
-  --border: #1f2c44;
-  --border-strong: #2c3c5a;
-  --text: #e6edf7;
-  --text-muted: #a1afc4;
-  --text-faint: #6c7b93;
-  --accent: #2dd4bf;
-  --accent-hover: #5eead4;
-  --accent-soft: rgba(45, 212, 191, 0.1);
-  --accent-ink: #06201f;
-  --radius: 1rem;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 36px -20px rgba(0, 0, 0, 0.6);
-  color-scheme: dark;
+  --bg: #f7fcfb;
+  --bg-subtle: #ecf8f6;
+  --surface: #ffffff;
+  --border: #dcefec;
+  --border-strong: #c2e3df;
+  --text: #13302d;
+  --text-muted: #4c6764;
+  --text-faint: #809896;
+  --accent: #0f8078;
+  --accent-hover: #0b6862;
+  --accent-soft: #e0f5f2;
+  --accent-tint: #c6ece6;
+  --ink: #13302d;
+  --radius: 1.25rem;
+  --shadow: 0 1px 2px rgba(19, 48, 45, 0.04), 0 12px 30px -16px rgba(15, 128, 120, 0.22);
+  --shadow-lift: 0 2px 4px rgba(19, 48, 45, 0.05), 0 26px 50px -24px rgba(15, 128, 120, 0.36);
+  color-scheme: light;
 }
 
 html {
@@ -40,8 +41,8 @@ body {
 }
 
 ::selection {
-  background: rgba(45, 212, 191, 0.3);
-  color: #ffffff;
+  background: var(--accent-tint);
+  color: var(--text);
 }
 
 h1,
@@ -78,22 +79,53 @@ h3 {
 
   .section-alt {
     background: var(--bg-subtle);
-    border-block: 1px solid var(--border);
   }
 
   /* ─── Type ───────────────────────────────────────────────── */
-  .eyebrow {
-    font-family: var(--font-mono), ui-monospace, monospace;
-    font-size: 0.8125rem;
+  /* The italic serif accent used for a word or two in each heading. */
+  .accent-serif {
+    font-family: var(--font-serif), Georgia, serif;
+    font-style: italic;
     font-weight: 500;
+    letter-spacing: -0.01em;
     color: var(--accent);
   }
 
-  .section-title {
-    margin-top: 0.75rem;
-    font-size: clamp(1.85rem, 4vw, 2.6rem);
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 9999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.75rem;
     font-weight: 700;
-    line-height: 1.15;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .label-sm {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+
+  .section-title {
+    margin-top: 1rem;
+    font-size: clamp(1.9rem, 4vw, 2.65rem);
+    font-weight: 700;
+    line-height: 1.14;
     color: var(--text);
     text-wrap: balance;
   }
@@ -103,59 +135,53 @@ h3 {
     line-height: 1.75;
   }
 
-  .mono-label {
-    font-family: var(--font-mono), ui-monospace, monospace;
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--text-faint);
-  }
-
   /* ─── Surfaces ───────────────────────────────────────────── */
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
+    box-shadow: var(--shadow);
   }
 
   .card-hover {
-    transition: transform 0.2s ease, border-color 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   }
 
   .card-hover:hover {
-    transform: translateY(-3px);
+    transform: translateY(-4px);
     border-color: var(--border-strong);
+    box-shadow: var(--shadow-lift);
   }
 
   .chip {
     display: inline-flex;
     align-items: center;
-    padding: 0.3rem 0.7rem;
-    border-radius: 0.5rem;
-    border: 1px solid var(--border-strong);
+    padding: 0.3rem 0.8rem;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
+    background: var(--bg);
     color: var(--text-muted);
-    font-family: var(--font-mono), ui-monospace, monospace;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
+    font-weight: 500;
     line-height: 1.4;
     white-space: nowrap;
   }
 
   .chip-accent {
-    border-color: rgba(45, 212, 191, 0.35);
+    border-color: transparent;
     background: var(--accent-soft);
     color: var(--accent);
+    font-weight: 600;
   }
 
   .icon-tile {
     display: inline-grid;
     place-items: center;
     flex: none;
-    width: 2.6rem;
-    height: 2.6rem;
-    border-radius: 0.7rem;
-    border: 1px solid var(--border-strong);
-    background: var(--surface-2);
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.9rem;
+    background: var(--accent-soft);
     color: var(--accent);
   }
 
@@ -165,50 +191,41 @@ h3 {
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: 0.85rem 1.35rem;
-    border-radius: 0.7rem;
+    padding: 0.85rem 1.45rem;
+    border-radius: 9999px;
     font-family: var(--font-display), system-ui, sans-serif;
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     font-weight: 600;
     line-height: 1;
     white-space: nowrap;
     cursor: pointer;
-    transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
   }
 
   .btn-sm {
-    padding: 0.6rem 1rem;
-    font-size: 0.82rem;
+    padding: 0.6rem 1.05rem;
+    font-size: 0.85rem;
   }
 
   .btn-primary {
     background: var(--accent);
-    color: var(--accent-ink);
+    color: #ffffff;
+    box-shadow: 0 10px 22px -12px rgba(15, 128, 120, 0.75);
   }
 
   .btn-primary:hover {
     background: var(--accent-hover);
     transform: translateY(-2px);
+    box-shadow: 0 16px 28px -14px rgba(15, 128, 120, 0.8);
   }
 
-  .btn-outline {
-    background: transparent;
-    color: var(--accent);
-    box-shadow: inset 0 0 0 1.5px var(--accent);
-  }
-
-  .btn-outline:hover {
-    background: var(--accent-soft);
-    transform: translateY(-2px);
-  }
-
-  .btn-ghost {
-    background: transparent;
+  .btn-secondary {
+    background: var(--surface);
     color: var(--text);
     box-shadow: inset 0 0 0 1.5px var(--border-strong);
   }
 
-  .btn-ghost:hover {
+  .btn-secondary:hover {
     color: var(--accent);
     box-shadow: inset 0 0 0 1.5px var(--accent);
   }
@@ -222,166 +239,147 @@ h3 {
   .icon-btn {
     display: inline-grid;
     place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 0.7rem;
-    border: 1px solid var(--border-strong);
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
     color: var(--text-muted);
     transition: color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
   }
 
   .icon-btn:hover {
     color: var(--accent);
-    border-color: var(--accent);
+    border-color: var(--border-strong);
     transform: translateY(-2px);
   }
 
   /* ─── Navbar: full-width glass bar ───────────────────────── */
   .nav-bar {
-    background: rgba(11, 17, 32, 0.82);
+    background: rgba(247, 252, 251, 0.85);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
   }
 
   .nav-link {
+    display: inline-flex;
+    padding: 0.5rem 0.85rem;
+    border-radius: 9999px;
     color: var(--text-muted);
     font-size: 0.875rem;
     font-weight: 500;
-    transition: color 0.15s ease;
+    transition: background-color 0.15s ease, color 0.15s ease;
   }
 
   .nav-link:hover {
+    background: var(--accent-soft);
     color: var(--accent);
   }
 
-  /* The monogram tile: a rounded teal square with dark initials. */
+  /* The monogram tile: a rounded deep-teal square with mint initials. */
   .brand-tile {
     display: inline-grid;
     place-items: center;
     width: 1.875rem;
     height: 1.875rem;
     border-radius: 0.5625rem;
-    background: var(--accent);
-    color: var(--accent-ink);
+    background: var(--ink);
+    color: #9fe9de;
     font-size: 0.6875rem;
     font-weight: 800;
     letter-spacing: 0.02em;
   }
 
   /* ─── Hero ───────────────────────────────────────────────── */
-  .hero-grid {
+  .hero-dots {
     position: absolute;
     inset: 0 0 auto;
-    height: 46rem;
+    height: 44rem;
     pointer-events: none;
-    background-image:
-      linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-    background-size: 44px 44px;
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 90%);
-    mask-image: linear-gradient(180deg, #000 0%, transparent 90%);
+    background-image: radial-gradient(rgba(15, 128, 120, 0.14) 1px, transparent 1px);
+    background-size: 24px 24px;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+    mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
   }
 
   .hero-title {
-    font-size: clamp(2.6rem, 7vw, 4.5rem);
+    position: relative;
+    display: inline-block;
+    isolation: isolate;
+    font-size: clamp(2.7rem, 6.5vw, 4.3rem);
     font-weight: 700;
-    line-height: 1.04;
+    line-height: 1.05;
     letter-spacing: -0.035em;
     color: var(--text);
+  }
+
+  /* The hand-drawn line under the name. */
+  .squiggle {
+    position: absolute;
+    left: 0;
+    bottom: -0.5rem;
+    width: 100%;
+    height: 0.8rem;
+    color: var(--accent-tint);
+    z-index: -1;
   }
 
   .status {
     display: inline-flex;
     align-items: center;
-    gap: 0.55rem;
-    padding: 0.4rem 0.8rem;
-    border-radius: 0.6rem;
-    border: 1px solid var(--border-strong);
+    gap: 0.5rem;
+    padding: 0.45rem 0.95rem;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
     background: var(--surface);
-    color: var(--text-muted);
-    font-family: var(--font-mono), ui-monospace, monospace;
-    font-size: 0.75rem;
+    box-shadow: var(--shadow);
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
   }
 
   .status-dot {
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 9999px;
-    background: var(--accent);
-    box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.2);
+    background: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
   }
 
-  /* Photo: a rounded square with a teal outline frame set behind it. */
-  .portrait {
+  /* Photo: an arch with a white rim over a solid mint arch, offset. */
+  .photo-wrap {
     position: relative;
-    width: min(100%, 22rem);
-    aspect-ratio: 1;
+    width: min(72%, 19rem);
+    aspect-ratio: 4 / 5;
     margin-inline: auto;
   }
 
-  .portrait::before {
-    content: "";
+  .photo-backdrop,
+  .photo-frame {
+    border-radius: 50% 50% 1.75rem 1.75rem / 40% 40% 1.75rem 1.75rem;
+  }
+
+  .photo-backdrop {
     position: absolute;
     inset: 0;
-    transform: translate(14px, 14px);
-    border: 1.5px solid var(--accent);
-    border-radius: 1.5rem;
-    transition: transform 0.25s ease;
+    background: var(--accent-tint);
+    transform: translate(20px, 16px);
   }
 
-  .portrait:hover::before {
-    transform: translate(9px, 9px);
-  }
-
-  .portrait-img {
+  .photo-frame {
     position: relative;
     width: 100%;
     height: 100%;
     overflow: hidden;
-    border-radius: 1.5rem;
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
+    border: 6px solid var(--surface);
+    background: var(--bg-subtle);
+    box-shadow: var(--shadow-lift);
   }
 
-  .float-chip {
+  .sparkle {
     position: absolute;
-    z-index: 1;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.45rem 0.75rem;
-    border-radius: 0.6rem;
-    border: 1px solid var(--border-strong);
-    background: var(--surface-2);
-    box-shadow: var(--shadow);
-    color: var(--text);
-    font-family: var(--font-mono), ui-monospace, monospace;
-    font-size: 0.72rem;
-    white-space: nowrap;
-  }
-
-  .float-chip::before {
-    content: "";
-    width: 0.4rem;
-    height: 0.4rem;
-    border-radius: 0.15rem;
-    background: var(--accent);
-  }
-
-  .stat-value {
-    font-family: var(--font-display), system-ui, sans-serif;
-    font-size: 2rem;
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-    color: var(--text);
-  }
-
-  .stat-label {
-    margin-top: 0.35rem;
-    color: var(--text-faint);
-    font-size: 0.8rem;
-    line-height: 1.45;
+    color: var(--accent);
   }
 
   /* ─── About ──────────────────────────────────────────────── */
@@ -397,74 +395,58 @@ h3 {
     border-bottom: 0;
   }
 
-  /* ─── Experience tabs ────────────────────────────────────── */
-  .tab {
-    position: relative;
-    display: block;
-    width: 100%;
-    padding: 0.85rem 1.1rem;
-    text-align: left;
-    color: var(--text-faint);
-    font-family: var(--font-mono), ui-monospace, monospace;
-    font-size: 0.82rem;
-    white-space: nowrap;
-    transition: color 0.15s ease, background-color 0.15s ease;
-  }
-
-  .tab:hover {
-    color: var(--accent);
-    background: var(--accent-soft);
-  }
-
-  .tab[aria-selected="true"] {
-    color: var(--accent);
-    background: var(--accent-soft);
-  }
-
+  /* ─── Experience tabs: pills ─────────────────────────────── */
   .tab-list {
     display: flex;
+    gap: 0.5rem;
     overflow-x: auto;
-    border-bottom: 2px solid var(--border);
     scrollbar-width: none;
-  }
-
-  .tab-list .tab {
-    border-bottom: 2px solid transparent;
-    margin-bottom: -2px;
-  }
-
-  .tab-list .tab[aria-selected="true"] {
-    border-bottom-color: var(--accent);
   }
 
   @media (min-width: 768px) {
     .tab-list {
       flex-direction: column;
-      overflow: visible;
-      border-bottom: 0;
-      border-left: 2px solid var(--border);
     }
+  }
 
-    .tab-list .tab {
-      border-bottom: 0;
-      margin-bottom: 0;
-      border-left: 2px solid transparent;
-      margin-left: -2px;
-    }
+  .tab {
+    display: block;
+    padding: 0.7rem 1.15rem;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    text-align: left;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  }
 
-    .tab-list .tab[aria-selected="true"] {
-      border-left-color: var(--accent);
-    }
+  .tab:hover {
+    color: var(--accent);
+    border-color: var(--border-strong);
+  }
+
+  .tab[aria-selected="true"] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #ffffff;
   }
 
   .marker {
+    display: inline-grid;
+    place-items: center;
     flex: none;
-    margin-top: 0.05rem;
+    width: 1.3rem;
+    height: 1.3rem;
+    margin-top: 0.15rem;
+    border-radius: 9999px;
+    background: var(--accent-soft);
     color: var(--accent);
-    font-size: 0.8rem;
   }
 
-  /* ─── Impact strip ───────────────────────────────────────── */
+  /* ─── Impact ─────────────────────────────────────────────── */
   .impact-value {
     font-family: var(--font-display), system-ui, sans-serif;
     font-size: 2.75rem;
@@ -478,9 +460,10 @@ h3 {
   .cover {
     overflow: hidden;
     aspect-ratio: 16 / 10;
-    border-radius: var(--radius);
+    border-radius: 1.5rem;
     border: 1px solid var(--border);
-    background: var(--surface);
+    background: var(--bg-subtle);
+    box-shadow: var(--shadow);
   }
 
   .cover svg {
@@ -495,20 +478,21 @@ h3 {
     padding: 0;
     overflow: auto;
     overscroll-behavior: contain;
-    border: 1px solid var(--border-strong);
-    border-radius: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 1.5rem;
     background: var(--surface);
     color: var(--text);
+    box-shadow: var(--shadow-lift);
   }
 
   .project-dialog::backdrop {
-    background: rgba(3, 7, 18, 0.7);
+    background: rgba(19, 48, 45, 0.45);
     backdrop-filter: blur(3px);
   }
 
   .quote {
     padding-left: 1rem;
-    border-left: 2px solid var(--accent);
+    border-left: 3px solid var(--accent-tint);
     color: var(--text-muted);
     font-size: 0.93rem;
     line-height: 1.7;
@@ -519,19 +503,19 @@ h3 {
     display: block;
     margin-bottom: 0.4rem;
     color: var(--text-muted);
-    font-family: var(--font-mono), ui-monospace, monospace;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
+    font-weight: 700;
   }
 
   .field {
     width: 100%;
     padding: 0.8rem 1rem;
-    border-radius: 0.7rem;
+    border-radius: 0.9rem;
     border: 1px solid var(--border-strong);
     background: var(--bg);
     color: var(--text);
     font-size: 0.9rem;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
   }
 
   .field::placeholder {
@@ -541,7 +525,8 @@ h3 {
   .field:focus {
     outline: none;
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-soft);
+    background: var(--surface);
+    box-shadow: 0 0 0 4px var(--accent-soft);
   }
 }
 

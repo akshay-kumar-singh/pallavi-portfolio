@@ -1,7 +1,7 @@
 # Pallavi Sah — Portfolio
 
 Personal portfolio site built with Next.js 14 (App Router), Tailwind CSS and Framer Motion.
-Theme: deep navy with a single teal accent.
+Theme: light aqua with deep teal ink and a single teal accent.
 
 ## Run locally
 

@@ -12,19 +12,13 @@ export const site = {
   resume: "/Pallavi_Sah_Resume.pdf",
   // Placeholder illustration. To use a real photo, put it in public/images/ and change this path.
   photo: "/images/avatar.jpg",
-  tagline: "I build fast, reliable web apps with",
-  taglineAccent: "React, Next.js & TypeScript.",
+  taglineStart: "Software Engineer building",
+  taglineAccent: "fast, reliable",
+  taglineEnd: "web apps with React, Next.js & TypeScript.",
   description:
     "Pallavi Sah, Software Engineer in Bengaluru, building fast, reliable web apps with React.js, Next.js, and TypeScript.",
   summary:
-    "Software Engineer at Inversa Technosoft, building production web applications for fintech, e-commerce, and e-learning clients, following a software engineering internship at Paywize, a fintech company. I focus on fast page loads, clean reusable components, and reliable API integration.",
-  stack: ["React.js", "Next.js", "TypeScript"],
-  stats: [
-    { value: "1+ yr", label: "Shipping production frontends" },
-    { value: "40%", label: "Faster initial page load" },
-    { value: "35%", label: "Fewer duplicate API requests" },
-    { value: "3", label: "Client industries" },
-  ],
+    "Software Engineer with 1+ year of experience building production web applications — currently at Inversa Technosoft for fintech, e-commerce, and e-learning clients, following a software engineering internship at Paywize, a fintech company. I focus on fast page loads, clean reusable components, and reliable API integration.",
 };
 
 export const about = {

@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Reveal from "./Reveal";
 import SectionHeader from "./SectionHeader";
+import Icon from "./Icon";
 import { experiences } from "../data/experience";
 import { emphasize } from "../lib/emphasize";
 
@@ -14,8 +15,9 @@ export default function Experience() {
     <section id="experience" className="section">
       <div className="shell">
         <SectionHeader
-          label="experience"
-          title="Where I've worked"
+          label="Experience"
+          title="My work"
+          accent="journey"
           description="Production frontends for client platforms and a fintech payments product."
         />
 
@@ -38,11 +40,11 @@ export default function Experience() {
               ))}
             </div>
 
-            <div role="tabpanel" id={`panel-${job.id}`} aria-labelledby={`tab-${job.id}`} className="min-h-[24rem]">
+            <div role="tabpanel" id={`panel-${job.id}`} aria-labelledby={`tab-${job.id}`} className="card min-h-[24rem] p-6 md:p-8">
               <h3 className="text-xl font-semibold text-fg md:text-2xl">
                 {job.position} <span className="text-accent">@ {job.company}</span>
               </h3>
-              <p className="mt-2 font-mono text-[0.78rem] text-faint">
+              <p className="mt-2 text-sm text-faint">
                 {job.duration} · {job.type} · {job.context}
               </p>
 
@@ -50,7 +52,7 @@ export default function Experience() {
                 {job.highlights.map((point) => (
                   <li key={point} className="flex gap-3 text-[0.95rem] leading-relaxed text-muted">
                     <span className="marker" aria-hidden="true">
-                      ▹
+                      <Icon name="check" className="h-3 w-3" strokeWidth={2.6} />
                     </span>
                     <span>{emphasize(point, "font-semibold text-fg")}</span>
                   </li>

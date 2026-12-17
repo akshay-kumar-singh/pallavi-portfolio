@@ -11,7 +11,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-line">
       <div className="shell flex flex-col items-center gap-4 py-9 text-center sm:flex-row sm:justify-between sm:text-left">
-        <p className="font-mono text-[0.78rem] text-faint">
+        <p className="text-sm text-faint">
           Designed &amp; built by {site.name} · © {new Date().getFullYear()}
         </p>
         <ul className="flex gap-2">

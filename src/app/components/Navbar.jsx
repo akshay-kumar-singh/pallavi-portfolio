@@ -24,8 +24,8 @@ export default function Navbar() {
           {site.name}
         </a>
 
-        <div className="flex items-center gap-7">
-          <ul className="hidden items-center gap-7 md:flex">
+        <div className="flex items-center gap-4">
+          <ul className="hidden items-center gap-1 md:flex">
             {links.map((link) => (
               <li key={link.href}>
                 <a href={link.href} className="nav-link">
@@ -37,7 +37,7 @@ export default function Navbar() {
 
           {/* Wrapped, because .btn's own display would override `hidden` on the link. */}
           <span className="hidden md:inline-flex">
-            <a href="#contact" className="btn btn-outline btn-sm">
+            <a href="#contact" className="btn btn-primary btn-sm">
               Get in touch
             </a>
           </span>
@@ -62,7 +62,7 @@ export default function Navbar() {
                 <a
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-lg px-3 py-3 text-sm font-medium text-muted hover:bg-accent-soft hover:text-accent"
+                  className="block rounded-full px-4 py-3 text-sm font-medium text-muted hover:bg-accent-soft hover:text-accent"
                 >
                   {link.label}
                 </a>

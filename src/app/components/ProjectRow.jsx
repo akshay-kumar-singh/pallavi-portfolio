@@ -29,14 +29,16 @@ export default function ProjectRow({ project, flip }) {
         <h3 className="mt-2 text-2xl font-bold text-fg md:text-[1.75rem]">{title}</h3>
         <p className="card mt-5 p-5 text-[0.93rem] leading-relaxed text-muted">{problem}</p>
 
-        <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-[0.75rem] text-faint">
+        <ul className="mt-5 flex flex-wrap gap-2">
           {stack.slice(0, 6).map((tech) => (
-            <li key={tech}>{tech}</li>
+            <li key={tech} className="chip">
+              {tech}
+            </li>
           ))}
         </ul>
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          <button type="button" onClick={() => dialog.current?.showModal()} aria-haspopup="dialog" className="btn btn-outline btn-sm">
+          <button type="button" onClick={() => dialog.current?.showModal()} aria-haspopup="dialog" className="btn btn-primary btn-sm">
             Read case study
             <Icon name="arrow" className="h-4 w-4" />
           </button>
@@ -78,12 +80,12 @@ export default function ProjectRow({ project, flip }) {
           <p className="quote mt-6">{problem}</p>
           <p className="lede mt-4 text-[0.95rem]">{description}</p>
 
-          <p className="mono-label mt-7">What I built</p>
+          <p className="label-sm mt-7">What I built</p>
           <ul className="mt-3 space-y-3">
             {highlights.map((point) => (
               <li key={point} className="flex gap-3 text-[0.93rem] leading-relaxed text-muted">
                 <span className="marker" aria-hidden="true">
-                  ▹
+                  <Icon name="check" className="h-3 w-3" strokeWidth={2.6} />
                 </span>
                 <span>{point}</span>
               </li>
@@ -101,7 +103,7 @@ export default function ProjectRow({ project, flip }) {
           {linkList.length > 0 && (
             <div className="mt-7 flex flex-wrap gap-3 border-t border-line pt-6">
               {linkList.map((link) => (
-                <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm">
+                <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm">
                   <Icon name={link.icon} className="h-4 w-4" />
                   {link.label}
                 </a>

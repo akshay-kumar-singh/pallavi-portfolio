@@ -3,6 +3,7 @@ import { useState } from "react";
 import toast from "react-hot-toast";
 import Reveal from "./Reveal";
 import Icon from "./Icon";
+import Sparkle from "./Sparkle";
 import { site } from "../data/site";
 
 const channels = [
@@ -43,8 +44,13 @@ export default function Contact() {
     <section id="contact" className="section section-alt">
       <div className="shell">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow">{"// what's next?"}</p>
-          <h2 className="section-title">Let&apos;s work together</h2>
+          <span className="pill">
+            <Sparkle className="h-3 w-3" />
+            What&apos;s next?
+          </span>
+          <h2 className="section-title">
+            Let&apos;s work <span className="accent-serif">together</span>
+          </h2>
           <p className="lede mt-4">
             I&apos;m looking for software engineering roles where I can build fast, dependable web apps with a good team.
             Whether it&apos;s a role, a project or a quick question, my inbox is open.
@@ -68,12 +74,12 @@ export default function Contact() {
                       target={c.icon === "mail" ? undefined : "_blank"}
                       rel="noopener noreferrer"
                       aria-label={c.label}
-                      className="btn btn-ghost btn-sm font-sans font-medium"
+                      className="btn btn-secondary btn-sm font-sans font-medium"
                     >
                       {inner}
                     </a>
                   ) : (
-                    <span className="btn btn-sm cursor-default font-sans font-medium text-muted shadow-[inset_0_0_0_1.5px_var(--border)]">
+                    <span className="btn btn-sm cursor-default bg-surface font-sans font-medium text-muted shadow-[inset_0_0_0_1.5px_var(--border)]">
                       {inner}
                     </span>
                   )}
@@ -84,7 +90,7 @@ export default function Contact() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <form name="contact" onSubmit={handleSubmit} className="card mx-auto mt-10 max-w-2xl space-y-4 p-6 md:p-8">
+          <form name="contact" onSubmit={handleSubmit} className="card mx-auto mt-10 max-w-2xl space-y-4 rounded-[1.75rem] p-6 shadow-[var(--shadow-lift)] md:p-8">
             <input type="hidden" name="form-name" value="contact" />
             <p className="hidden">
               <label>
@@ -95,13 +101,13 @@ export default function Contact() {
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="name" className="label">
-                  name
+                  Name
                 </label>
                 <input id="name" name="name" type="text" required autoComplete="name" placeholder="Your name" className="field" />
               </div>
               <div>
                 <label htmlFor="email" className="label">
-                  email
+                  Email
                 </label>
                 <input id="email" name="email" type="email" required autoComplete="email" placeholder="you@company.com" className="field" />
               </div>
@@ -109,14 +115,14 @@ export default function Contact() {
 
             <div>
               <label htmlFor="subject" className="label">
-                subject
+                Subject
               </label>
               <input id="subject" name="subject" type="text" required placeholder="What is this about?" className="field" />
             </div>
 
             <div>
               <label htmlFor="message" className="label">
-                message
+                Message
               </label>
               <textarea
                 id="message"

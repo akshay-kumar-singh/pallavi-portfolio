@@ -1,17 +1,23 @@
-/* Illustrated covers for the projects, drawn in the site's navy and teal.
+/* Illustrated covers for the projects, drawn in the site's aqua and teal.
    Swap them for real screenshots later if you like (an <img> inside .cover works the same). */
 
-const BG = "#0f1a2e";
-const PANEL = "#0b1323";
-const BAR = "#131f36";
-const CARD = "#16223a";
-const LINE = "#24324d";
-const LINE_STRONG = "#2c3c5a";
-const TEXT = "#e6edf7";
-const MUTED = "#a1afc4";
-const FAINT = "#6c7b93";
-const TEAL = "#2dd4bf";
-const TEAL_DIM = "#1d6b66";
+const BG = "#e3f4f1";
+const PANEL = "#ffffff";
+const BAR = "#f1f9f8";
+const CARD = "#ffffff";
+const LINE = "#e1f0ee";
+const LINE_STRONG = "#c9e6e2";
+const TEXT = "#13302d";
+const MUTED = "#4c6764";
+const FAINT = "#809896";
+const TEAL = "#0f8078";
+const TEAL_DIM = "#a6ddd6";
+// The code editor stays dark, like a real editor.
+const EDITOR = "#13302d";
+const EDITOR_BAR = "#1b3f3b";
+const EDITOR_LINE = "#2e5a55";
+const CODE_TEAL = "#5eead4";
+const CODE_FAINT = "#7fa39e";
 const MONO = "ui-monospace, SFMono-Regular, Menlo, monospace";
 
 function Grid({ id }) {
@@ -19,7 +25,7 @@ function Grid({ id }) {
     <>
       <defs>
         <pattern id={id} width="32" height="32" patternUnits="userSpaceOnUse">
-          <path d="M32 0H0V32" fill="none" stroke="#ffffff" strokeOpacity="0.04" />
+          <path d="M32 0H0V32" fill="none" stroke="#0f8078" strokeOpacity="0.07" />
         </pattern>
       </defs>
       <rect width="640" height="400" fill={BG} />
@@ -28,14 +34,14 @@ function Grid({ id }) {
   );
 }
 
-function WindowChrome({ x, y, w, title }) {
+function WindowChrome({ x, y, w, title, dark = false }) {
   return (
     <>
-      <path d={`M${x} ${y + 14}a14 14 0 0 1 14-14h${w - 28}a14 14 0 0 1 14 14v20H${x}z`} fill={BAR} />
+      <path d={`M${x} ${y + 14}a14 14 0 0 1 14-14h${w - 28}a14 14 0 0 1 14 14v20H${x}z`} fill={dark ? EDITOR_BAR : BAR} />
       {[0, 14, 28].map((dx) => (
-        <circle key={dx} cx={x + 20 + dx} cy={y + 17} r="4" fill={LINE_STRONG} />
+        <circle key={dx} cx={x + 20 + dx} cy={y + 17} r="4" fill={dark ? EDITOR_LINE : LINE_STRONG} />
       ))}
-      <text x={x + 70} y={y + 21} fontSize="10.5" fontFamily={MONO} fill={MUTED}>
+      <text x={x + 70} y={y + 21} fontSize="10.5" fontFamily={MONO} fill={dark ? "#a9c9c4" : MUTED}>
         {title}
       </text>
     </>
@@ -43,14 +49,14 @@ function WindowChrome({ x, y, w, title }) {
 }
 
 const CODE = [
-  [0, [[40, TEAL], [70, "#cbd5e1"], [24, FAINT]]],
+  [0, [[40, CODE_TEAL], [70, "#cbd5e1"], [24, CODE_FAINT]]],
   [1, [[30, "#7dd3fc"], [58, "#cbd5e1"]]],
-  [1, [[26, TEAL], [90, "#cbd5e1"]]],
-  [2, [[34, "#7dd3fc"], [66, "#cbd5e1"], [20, FAINT]]],
-  [3, [[48, TEAL], [52, "#cbd5e1"]]],
+  [1, [[26, CODE_TEAL], [90, "#cbd5e1"]]],
+  [2, [[34, "#7dd3fc"], [66, "#cbd5e1"], [20, CODE_FAINT]]],
+  [3, [[48, CODE_TEAL], [52, "#cbd5e1"]]],
   [2, [[22, "#7dd3fc"], [80, "#cbd5e1"]]],
-  [1, [[12, FAINT]]],
-  [1, [[36, TEAL], [44, "#cbd5e1"]]],
+  [1, [[12, CODE_FAINT]]],
+  [1, [[36, CODE_TEAL], [44, "#cbd5e1"]]],
 ];
 
 function DsaForgeCover() {
@@ -59,19 +65,19 @@ function DsaForgeCover() {
       <Grid id="pl-dsa-grid" />
 
       {/* Editor */}
-      <rect x="40" y="40" width="360" height="250" rx="14" fill={PANEL} stroke={LINE} />
-      <WindowChrome x={40} y={40} w={360} title="two_sum.py" />
-      <rect x="336" y="48" width="52" height="18" rx="5" fill={TEAL} />
+      <rect x="40" y="40" width="360" height="250" rx="14" fill={EDITOR} />
+      <WindowChrome x={40} y={40} w={360} title="two_sum.py" dark />
+      <rect x="336" y="48" width="52" height="18" rx="5" fill={CODE_TEAL} />
       <text x="362" y="60.5" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#06201f">
         RUN ▸
       </text>
-      <rect x="40" y="148" width="360" height="20" fill={TEAL} fillOpacity="0.08" />
+      <rect x="40" y="148" width="360" height="20" fill={CODE_TEAL} fillOpacity="0.1" />
       {CODE.map(([indent, segs], row) => {
         const y = 96 + row * 20;
         let x = 84 + indent * 16;
         return (
           <g key={row}>
-            <rect x="56" y={y} width="12" height="6" rx="3" fill={LINE_STRONG} />
+            <rect x="56" y={y} width="12" height="6" rx="3" fill={EDITOR_LINE} />
             {segs.map(([w, color], i) => {
               const seg = <rect key={i} x={x} y={y} width={w} height="6" rx="3" fill={color} fillOpacity={color === "#cbd5e1" ? 0.55 : 0.9} />;
               x += w + 8;
@@ -110,7 +116,7 @@ function DsaForgeCover() {
       {/* AI coach hint */}
       <rect x="300" y="212" width="290" height="96" rx="14" fill={CARD} stroke={LINE_STRONG} />
       <circle cx="326" cy="238" r="12" fill={TEAL} />
-      <path d="M326 230.5l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#06201f" />
+      <path d="M326 230.5l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffffff" />
       <text x="346" y="235" fontSize="11.5" fontWeight="700" fill={TEXT}>
         AI coach
       </text>
@@ -165,7 +171,7 @@ function GithubDashboardCover() {
         const x = 56 + i * 124;
         return (
           <g key={label}>
-            <rect x={x} y="90" width="116" height="60" rx="10" fill={BAR} stroke="#1f2c44" />
+            <rect x={x} y="90" width="116" height="60" rx="10" fill={BAR} stroke={LINE} />
             <text x={x + 14} y="110" fontSize="9.5" fill={FAINT}>
               {label}
             </text>
@@ -176,12 +182,12 @@ function GithubDashboardCover() {
         );
       })}
 
-      <rect x="56" y="164" width="364" height="180" rx="10" fill={BAR} stroke="#1f2c44" />
+      <rect x="56" y="164" width="364" height="180" rx="10" fill={BAR} stroke={LINE} />
       <text x="72" y="186" fontSize="10.5" fontWeight="700" fill={TEXT}>
         Commits per week
       </text>
       {[232, 280].map((y) => (
-        <line key={y} x1="72" y1={y} x2="404" y2={y} stroke="#1f2c44" />
+        <line key={y} x1="72" y1={y} x2="404" y2={y} stroke={LINE} />
       ))}
       {BARS.map((h, i) => (
         <rect key={i} x={76 + i * 27.5} y={326 - h} width="17" height={h} rx="4" fill={i > 8 ? TEAL : TEAL_DIM} />

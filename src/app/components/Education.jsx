@@ -7,7 +7,7 @@ export default function Education() {
   return (
     <section id="education" className="section">
       <div className="shell">
-        <SectionHeader label="education" title="Education" />
+        <SectionHeader label="Education" title="My" accent="education" />
 
         <Reveal>
           <ul className="card divide-y divide-[var(--border)] px-6">
